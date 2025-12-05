@@ -1,0 +1,43 @@
+<div class="flex h-screen  items-center justify-center">
+    <form (ngSubmit)="onSubmit()" class="bg-white p-8 rounded-xl drop-shadow-sm">
+
+        <h2 class="font-bold text-xl">Login to your account</h2>
+        <h4 class="text-gray-500">Enter your email below to login to your account</h4>
+
+        <div class="relative z-0 mt-5">
+            <input class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer"
+            type="email" placeholder=" " [(ngModel)]="loginData.email" name="email">
+            <label  class="absolute text-sm text-body 
+            duration-300 
+            transform -translate-y-6 scale-75 
+            top-3 -z-10 origin-[0]
+             peer-focus:start-0 
+             peer-focus:text-fg-brand 
+             peer-placeholder-shown:scale-100 
+             peer-placeholder-shown:translate-y-0 
+             peer-focus:scale-75 
+             peer-focus:-translate-y-6 
+             rtl:peer-focus:translate-x-1/4 
+             rtl:peer-focus:left-auto">
+                Email</label>
+        </div>
+
+        <div class="relative z-0 mt-5">
+            <input class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer"
+            type="email" placeholder=" " [(ngModel)]="loginData.password" name="email">
+            <label  class="absolute text-sm text-body duration-300 transform -translate-y-6 bg-transparent scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">
+                Password</label>
+        </div>
+
+        <div>
+            <button class="mt-7 p-2 bg-black text-white w-full rounded-2xl hover:bg-neutral-800" type="submit">Login</button>
+         </div>
+        <div>
+            <button class="mt-3 p-2 w-full border shadow-gray-900 border-gray-700 rounded-2xl  hover:bg-neutral-200" type="submit">Login with Google</button>
+         </div>
+        <div class="mt-2 p-2 items-center">
+            <label class="text-gray-500">i dont't have account? 
+                <a class="underline underline-offset-4 hover:text-gray-950" routerLink="/signup"> Signup </a></label>
+        </div>
+    </form>
+</div>

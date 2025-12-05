@@ -1,0 +1,292 @@
+<app-navbar></app-navbar>
+<div class="min-h-screen bg-gray-100 flex">
+
+  <!-- Left Sidebar -->
+  <!-- <aside class="w-64 bg-white shadow-md p-6 hidden md:block">
+    <h1 class="text-2xl font-bold mb-6">SalesSync</h1>
+
+    <nav class="space-y-4">
+      <p class="text-gray-500 uppercase text-xs">Main Menu</p>
+      <ul class="space-y-2">
+        <li class="text-gray-700">Overview</li>
+        <li class="text-gray-700">Analytics</li>
+        <li class="text-white bg-black px-3 py-2 rounded-md">Product</li>
+        <li class="text-gray-700">Sales</li>
+      </ul>
+
+      <p class="mt-6 text-gray-500 uppercase text-xs">Transaction</p>
+      <ul class="space-y-2">
+        <li class="text-gray-700">Payment</li>
+        <li class="text-gray-700">Refunds</li>
+        <li class="text-gray-700">Invoice</li>
+        <li class="text-gray-700">Returns</li>
+      </ul>
+
+      <p class="mt-6 text-gray-500 uppercase text-xs">General</p>
+      <ul class="space-y-2">
+        <li class="text-gray-700">Notifications</li>
+        <li class="text-gray-700">Feedback</li>
+        <li class="text-gray-700">Setting</li>
+        <li class="text-gray-700">Dark Mode</li>
+      </ul>
+    </nav>
+  </aside> -->
+
+  <!-- Main Content -->
+  <div class="flex-1 p-8">
+    <header class="flex justify-between mb-8">
+      <h2 class="text-3xl font-semibold">Add New Product</h2>
+
+      <div class="flex gap-2">
+        <button class="px-4 py-2 border rounded-lg"
+        (click)="saveDraft()"
+        >Save Draft</button>
+        <button class="px-4 py-2 bg-black text-white rounded-lg"
+        (click)="saveProduct()"
+        >Add Product</button>
+      </div>
+    </header>
+
+    <!-- Form Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+      <!-- Left Form -->
+      <div class="lg:col-span-2 space-y-6">
+
+        <!-- General Info -->
+        <div class="bg-white p-6 rounded-xl shadow">
+        <h3 class="font-semibold text-lg mb-4">General Information</h3>
+
+        <!-- Product Name -->
+        <label class="block mb-3">
+            <p class="text-gray-600 mb-1">Name Product</p>
+            <input 
+            type="text" 
+            class="w-full border rounded-lg p-2 placeholder:opacity-25"
+            placeholder="Puffer Jacket With Pocket Detail"
+            [(ngModel)]="product.name"
+            />
+        </label>
+
+        <!-- Product Description -->
+        <label class="block">
+            <p class="text-gray-600 mb-1">Description Product</p>
+            <textarea 
+            class="w-full border rounded-lg p-2 h-28 placeholder:opacity-25"
+            placeholder="Enter product description"
+            [(ngModel)]="product.description"
+            ></textarea>
+        </label>
+        </div>
+
+        <!-- Size & Gender -->
+        <div class="bg-white p-6 rounded-xl shadow">
+          <h3 class="font-semibold text-lg mb-4">Product Options</h3>
+        <p class="text-gray-600">Size</p>
+
+        <div class="flex gap-3 mt-2">
+
+        <!-- XS -->
+        <span
+            class="px-4 py-2 border rounded-lg cursor-pointer"
+            [ngClass]="{ 'bg-black text-white': product.size === 'XS' }"
+            (click)="selectSize('XS')"
+        >
+            XS
+        </span>
+
+        <!-- S -->
+        <span
+            class="px-4 py-2 border rounded-lg cursor-pointer"
+            [ngClass]="{ 'bg-black text-white': product.size === 'S' }"
+            (click)="selectSize('S')"
+        >
+            S
+        </span>
+
+        <!-- M -->
+        <span
+            class="px-4 py-2 border rounded-lg cursor-pointer"
+            [ngClass]="{ 'bg-black text-white': product.size === 'M' }"
+            (click)="selectSize('M')"
+        >
+            M
+        </span>
+
+        <!-- XL -->
+        <span
+            class="px-4 py-2 border rounded-lg cursor-pointer"
+            [ngClass]="{ 'bg-black text-white': product.size === 'XL' }"
+            (click)="selectSize('XL')"
+        >
+            XL
+        </span>
+
+        </div>
+
+
+         <p class="text-gray-600 mt-4">Gender</p>
+
+        <div class="flex gap-5 mt-2">
+
+        <label class="flex gap-2 items-center cursor-pointer">
+            <input 
+            type="radio" 
+            name="gender" 
+            value="Men" 
+            [(ngModel)]="product.gender"
+            class="accent-black"
+            />
+            Men
+        </label>
+
+        <label class="flex gap-2 items-center cursor-pointer">
+            <input 
+            type="radio" 
+            name="gender" 
+            value="Women" 
+            [(ngModel)]="product.gender"
+            class="accent-black"
+            />
+            Women
+        </label>
+
+        <label class="flex gap-2 items-center cursor-pointer">
+            <input 
+            type="radio" 
+            name="gender" 
+            value="Unisex" 
+            [(ngModel)]="product.gender"
+            class="accent-black"
+            />
+            Unisex
+        </label>
+
+        </div>
+
+
+        <!-- Pricing -->
+        <div class="bg-white p-6 rounded-xl shadow">
+  <h3 class="font-semibold text-lg mb-4">Pricing and Stock</h3>
+
+  <div class="grid grid-cols-2 gap-4">
+    
+    <!-- Base Price -->
+    <label>
+      <p class="text-gray-600 mb-1">Base Pricing</p>
+      <input 
+        type="number"
+        class="w-full border rounded-lg p-2 placeholder:opacity-25"
+        placeholder="00.00"
+        [(ngModel)]="product.price"
+      />
+    </label>
+
+    <!-- Stock -->
+        <label>
+        <p class="text-gray-600 mb-1">Stock</p>
+        <input 
+            type="number"
+            class="w-full border placeholder:opacity-25 rounded-lg p-2"
+            placeholder="00"
+            [(ngModel)]="product.stock"
+        />
+        </label>
+
+        <!-- Discount -->
+        <label>
+        <p class="text-gray-600 mb-1">Discount (%)</p>
+        <input 
+            type="number"
+            class="w-full border rounded-lg p-2 placeholder:opacity-25"
+            placeholder="10"
+            [(ngModel)]="product.discount"
+        />
+        </label>
+
+        <!-- Discount Type -->
+        <label>
+        <p class="text-gray-600 mb-1">Discount Type</p>
+        <select 
+            class="w-full border rounded-lg p-2"
+            [(ngModel)]="product.discountType"
+        >
+            <option value="">Select Discount Type</option>
+            <option>Chinese New Year Discount</option>
+            <option>Festival Offer</option>
+            <option>Seasonal Discount</option>
+            <option>Buy 1 Get 1</option>
+        </select>
+        </label>
+
+    </div>
+    </div>
+
+
+      <!-- Right Image & Category -->
+      <div class="space-y-6">
+        <div class="bg-white p-6 rounded-xl shadow">
+  <h3 class="font-semibold mb-3">Upload Images</h3>
+
+  <!-- Drag & Drop Zone -->
+  <div
+    class="w-full border-2 border-dashed rounded-xl h-56 flex flex-col justify-center items-center bg-gray-50 cursor-pointer"
+    (drop)="onDrop($event)"
+    (dragover)="onDragOver($event)"
+    (dragleave)="onDragLeave($event)"
+    [class.border-blue-500]="isDragOver"
+  >
+    <p class="text-gray-500 text-center">
+      Drag & Drop images here<br />or click to upload
+    </p>
+    <input
+      type="file"
+      multiple
+      class="hidden"
+      #fileInput
+      (change)="onFileSelect($event)"
+    />
+  </div>
+
+  <!-- Click to open file dialog -->
+  <button
+    class="mt-3 px-4 py-2 bg-black text-white rounded-lg"
+    (click)="fileInput.click()"
+  >
+    Select Images
+  </button>
+
+  <!-- Preview Section -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 mt-5">
+            <div
+            *ngFor="let img of product.image; let i = index"
+            class="relative group"
+            >
+            <img [src]="img" class="h-32 w-full object-cover rounded-lg" />
+
+            <!-- Remove Button -->
+            <button
+                class="absolute top-1 right-1 bg-red-500 text-white px-2 py-1 text-xs rounded opacity-0 group-hover:opacity-100 transition"
+                (click)="removeImage(i)"
+            >
+                ✕
+            </button>
+            </div>
+        </div>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow">
+          <h3 class="font-semibold mb-3">Category</h3>
+
+          <select class="w-full border rounded-lg p-2">
+            <option>Jacket</option>
+          </select>
+
+          <button class="mt-3 px-4 py-2 bg-green-500 text-white rounded-lg w-full">
+            Add Category
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

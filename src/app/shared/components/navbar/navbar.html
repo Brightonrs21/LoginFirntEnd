@@ -1,0 +1,11 @@
+<nav class="bg-black text-white p-4 flex justify-between">
+  <a routerLink="/" class="font-bold text-xl">MyShop</a>
+
+  <div class="flex gap-4">
+    <a routerLink="/products" class="hover:underline">Products</a>
+
+    <a routerLink="/cart" class="hover:underline">
+      Cart ({{ cartCount }})
+    </a>
+  </div>
+</nav>
